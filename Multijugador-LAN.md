@@ -1,4 +1,4 @@
-# Multijugador LAN — Visión General
+
 
 El modo LAN permite que varios jugadores, cada uno con un personaje creado en el wizard, compartan un mapa y se vean moverse en **tiempo real** dentro de una red local.
 
