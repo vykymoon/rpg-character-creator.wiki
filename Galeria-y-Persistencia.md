@@ -1,4 +1,4 @@
-# Galería y Persistencia
+
 
 ## Galería (`GalleryController` · `gallery.fxml`)
 
