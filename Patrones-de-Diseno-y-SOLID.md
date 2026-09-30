@@ -1,4 +1,3 @@
-# Patrones de Diseño y SOLID
 
 ## Resumen de patrones
 
