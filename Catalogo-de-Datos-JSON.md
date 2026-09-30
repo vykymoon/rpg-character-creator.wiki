@@ -1,4 +1,4 @@
-# Catálogo de Datos JSON
+
 
 Todo el contenido del juego (razas, clases, habilidades y vestuario) vive en `src/main/resources/data/`. **Agregar o ajustar contenido no requiere tocar Java.**
 
