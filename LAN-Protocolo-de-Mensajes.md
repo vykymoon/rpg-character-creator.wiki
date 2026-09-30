@@ -1,4 +1,3 @@
-# LAN: Protocolo de Mensajes
 
 Toda la comunicación es **texto JSON** sobre WebSocket. Cada mensaje tiene un campo `type`.
 
