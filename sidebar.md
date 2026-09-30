@@ -22,5 +22,5 @@
 - [Guía de uso](LAN-Guia-de-Uso)
 
 **Cierre**
-- [Limitaciones y Mejoras](Limitaciones-y-Mejoras)
-- [Créditos](Creditos)
+- [Pruebas de rendimiento e Ideas de Mejoras](Pruebas-de-rendimiento-e-Ideas-de-Mejoras)
+
