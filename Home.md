@@ -53,3 +53,6 @@ Crear un personaje de RPG es difícil para el jugador nuevo (demasiadas opciones
 | Java-WebSocket | 1.5.6 | Servidor/cliente del modo LAN |
 | JUnit Jupiter | 5.10.2 | Declarado en el `pom.xml` (aún sin pruebas) |
 | Maven | — | Build y ejecución |
+
+
+- [Pruebas de rendimiento e Ideas de Mejoras](Pruebas-de-rendimiento-e-Ideas-de-Mejoras)
