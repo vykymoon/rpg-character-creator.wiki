@@ -1,4 +1,4 @@
-**[🏠 Inicio](Home)**a
+**[Inicio](Home)**
 
 **Empezar**
 - [Instalación y Ejecución](Instalacion-y-Ejecucion)
