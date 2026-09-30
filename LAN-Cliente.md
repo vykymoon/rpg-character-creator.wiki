@@ -1,4 +1,4 @@
-# LAN: Cliente
+
 
 El cliente tiene tres piezas: el cliente de red (`GameClient`), el cliente gráfico (`GameApp`) y el lector de personajes (`CharacterLoader`).
 
