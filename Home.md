@@ -2,7 +2,7 @@
 
 Bienvenido a la wiki del proyecto **RPG Character Creator**, una aplicación de escritorio en **Java 17 + JavaFX** para crear personajes de rol, guardarlos, jugarlos en un mapa y —con el modo LAN— compartir ese mapa con otros jugadores de la misma red.
 
-Repositorio: [vykymoon/rpg-character-creator](https://github.com/vykymoon/rpg-character-creator)
+
 
 ## ¿Qué problema resuelve?
 
