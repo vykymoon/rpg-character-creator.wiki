@@ -1,4 +1,4 @@
-# Arquitectura General
+
 
 La aplicación tiene **dos estilos de organización** que conviven, porque el proyecto creció en dos etapas:
 
