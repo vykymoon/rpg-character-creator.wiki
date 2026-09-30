@@ -1,4 +1,4 @@
-# LAN: Servidor
+
 
 Paquete `com.proyecto.rpg.adapters.server`.
 
