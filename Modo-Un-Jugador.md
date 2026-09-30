@@ -1,4 +1,4 @@
-# Modo Un Jugador
+
 
 Desde la galería, **Jugar ▶** abre un mapa donde el personaje elegido se mueve libremente y puede entrar en un encuentro. Paquete: `com.proyecto.rpg.game` + `ui/PlayController`.
 
