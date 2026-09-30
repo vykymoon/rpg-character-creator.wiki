@@ -1,4 +1,4 @@
-# Modelo de Dominio
+
 
 Paquete: `com.proyecto.rpg.model`. Diagrama de clases completo en `UML.png` (raíz del repositorio).
 
