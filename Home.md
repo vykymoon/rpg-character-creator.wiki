@@ -41,9 +41,7 @@ Crear un personaje de RPG es difícil para el jugador nuevo (demasiadas opciones
 12. [LAN: Cliente](LAN-Cliente)
 13. [LAN: Guía de Uso](LAN-Guia-de-Uso)
 
-**Cierre**
-14. [Limitaciones y Mejoras](Limitaciones-y-Mejoras)
-15. [Créditos](Creditos)
+
 
 ## Stack tecnológico
 
