@@ -32,6 +32,61 @@ En este documento se registran los resultados de las pruebas de carga realizadas
 | **nodelay-48** | 48 jugadores con TCP_NODELAY | p95 = 739ms, error 0.10%. Colapso similar a `jug-48`. |
 | **nodelay-64** | 64 jugadores con TCP_NODELAY | p95 = 1551ms, error 9.47%. Colapso idéntico a `jug-64`. |
 
+
+
+# Pruebas unitarias y de integración
+
+Implementan las secciones 6.1 y 6.2 de la estrategia de pruebas del ADR-001. El código está en `src/test/java/`.
+
+## Cómo ejecutarlas
+
+| Qué | Comando |
+|---|---|
+| Solo unitarias | `mvn test` |
+| Unitarias + integración | `mvn verify` |
+
+Herramientas: JUnit 5, con Maven Surefire para las unitarias (`*Test.java`) y Maven Failsafe para la de integración (`*IT.java`).
+
+## Pruebas unitarias
+
+Prueban cada clase del dominio por separado, sin red ni interfaz gráfica.
+
+| Clase de prueba | Qué verifica | Pruebas | Resultado |
+|---|---|---|---|
+| `GameMapTest` | Dimensiones del mapa, borde de piedra bloqueado, zona de aparición despejada, agua bloqueada, caminos caminables y que el mapa se genere siempre igual | 7 | 7 pasan |
+| `MovementRulesTest` | Movimiento válido, fuera del mapa, sobre piedra y sobre agua | 5 | 5 pasan |
+| `GameSessionServiceTest` | Unirse a la partida, aplicar un movimiento válido, rechazar uno inválido, quitar un jugador, unirse dos veces y el contenido de los mensajes `map` y `state` | 9 | 7 pasan, 2 desactivadas |
+
+No se usó Mockito: `GameSessionService` no tiene dependencias externas que simular y el mapa se genera siempre igual (semilla fija), así que se prueba con el mapa real.
+
+## Prueba de integración
+
+`MultijugadorIT` levanta el `GameServer` real en un puerto local y conecta clientes `GameClient` reales por WebSocket. Es una prueba de caja negra: solo usa los mensajes del protocolo (`join`, `move`, `map`, `state`).
+
+| Prueba | Resultado |
+|---|---|
+| Al unirse, el jugador recibe el mapa del servidor | Pasa |
+| Cuando un jugador se mueve, el otro recibe la posición nueva | Pasa |
+| Un movimiento inválido no cambia la posición que ven los demás | Pasa |
+| Cuando un jugador se desconecta, desaparece del estado de los demás | Pasa |
+
+## Resumen
+
+| Tipo | Pruebas | Pasan | Desactivadas |
+|---|---|---|---|
+| Unitarias | 21 | 19 | 2 |
+| Integración | 4 | 4 | 0 |
+
+Para comprobar que las pruebas detectan errores, se modificó `MovementRules` a propósito para aceptar cualquier movimiento: fallaron 4 pruebas.
+
+## Pendientes
+
+Las 2 pruebas desactivadas documentan comportamiento que un servidor autoritativo debería tener y el código actual todavía no cumple:
+
+- `move()` acepta saltar a cualquier casilla caminable, no solo a una vecina.
+- `move()` crea al jugador aunque nunca haya hecho `join`.
+
+Al corregir `GameSessionService.move()` basta con quitarles la anotación `@Disabled`.
 ---
 
 ## 🧠 Interpretación y Conclusiones Arquitectónicas
